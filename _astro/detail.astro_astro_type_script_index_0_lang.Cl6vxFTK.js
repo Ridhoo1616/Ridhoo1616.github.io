@@ -1,0 +1,34 @@
+import{S as e,T as t,b as n,f as r,g as i,m as a,s as o,t as s,u as c,v as l,w as u}from"./lib.3bVwhDsY.js";import{a as d}from"./voucher.DigZWWcp.js";var f=new URLSearchParams(location.search).get(`id`);try{let{event:p,ulasan:m,tiketSaya:h}=await o(`/api/events/`+f);document.title=p.judul+` — Kumpul`;let g=p.kuota-p.terjual,_=p.status===`terbuka`&&p.tanggal>Date.now()&&g>0,v=Math.round(p.terjual/p.kuota*100),y=!p.harga,b=y?1:Math.min(5,g);s(`#konten`).innerHTML=`
+    <a href="/acara/" class="inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-medium text-mute hover:text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Semua acara</a>
+    <div class="mt-5 grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <div class="kartu overflow-hidden"><div class="aspect-[16/10] overflow-hidden bg-wash">${a(p)}</div>
+          <div class="p-6 sm:p-8">
+            <div class="flex flex-wrap gap-2"><span class="chip">${r(p.kategori)}</span><span class="chip chip-${p.status}">${p.status===`selesai`?`Sudah selesai`:p.status===`terbuka`?`Tiket dibuka`:p.status}</span></div>
+            <h1 class="mt-4 text-4xl font-normal sm:text-6xl">${r(p.judul)}</h1>
+            <dl class="mt-6 grid gap-4 border-y border-dashed border-line py-5 sm:grid-cols-2">
+              <div><dt class="mono text-mute">Kapan</dt><dd class="mt-1 font-display text-xl font-medium">${t(p.tanggal,{weekday:`long`,day:`numeric`,month:`long`,year:`numeric`})}<br>${i(p.tanggal)} WIB</dd></div>
+              <div><dt class="mono text-mute">Di mana</dt><dd class="mt-1 font-display text-xl font-medium">${r(p.lokasi)}</dd></div></dl>
+            <p class="mt-6 text-xl leading-relaxed text-ink/85">${r(p.deskripsi)}</p></div></div>
+        <h2 class="mt-12 text-3xl font-normal">Ulasan <span class="text-mute">(${p.rating.jumlah})</span></h2>
+        ${p.rating.jumlah?`<p class="mt-2 flex items-center gap-3 text-xl">${c(p.rating.rata)} <b class="font-display">${p.rating.rata.toFixed(1)}</b></p>`:``}
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">${m.map(e=>l(e)).join(``)||`<p class="text-mute sm:col-span-2">Belum ada ulasan. Ulasan dibuka setelah acara selesai.</p>`}</div>
+      </div>
+      <aside class="lg:col-span-5"><div class="kartu sticky top-24 overflow-hidden">
+        <div class="bg-wash p-7 sm:p-8"><p class="mono">Tiket masuk</p><p class="mt-1 font-display text-5xl font-medium tracking-tight">${p.harga?e(p.harga):`Gratis`}</p><p class="mono mt-1">per orang</p></div>
+        <div class="sobek"></div>
+        <div class="p-7 sm:p-8">
+          <div class="h-3 overflow-hidden rounded-full border border-line bg-mist"><i class="block h-full ${v>85?`bg-danger`:`bg-primary`}" style="width:${v}%"></i></div>
+          <p class="mono mt-2">${p.terjual} dari ${p.kuota} tiket terjual</p>
+          <div id="galat" class="mt-4"></div>
+          ${_&&h?`<div class="mt-4 rounded-xl border border-line bg-mist p-4"><p class="font-display font-medium">Kamu sudah terdaftar di acara ini.</p><p class="mt-1 text-[0.95rem] text-mute">Acara gratis dibatasi 1 tiket per akun.</p><a href="/tiket/?kode=${r(h)}" class="btn btn-full mt-4">Lihat tiket saya</a></div>`:_?`<form id="beli" class="mt-4">${y?`<p class="rounded-xl border border-line bg-mist p-4 font-display font-medium">1 tiket per akun</p><p class="mono mt-2">Acara gratis dibatasi 1 tiket untuk setiap akun</p>`:`<p class="label" id="lq">Jumlah tiket</p>
+            <div class="flex items-center justify-between rounded-xl border border-line p-1.5" role="group" aria-labelledby="lq">
+              <button type="button" data-qty="-1" class="grid size-12 place-items-center rounded-lg bg-mist text-2xl leading-none transition hover:bg-wash active:scale-95 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Kurangi tiket">−</button>
+              <output id="qty" class="font-display text-3xl font-medium tabular-nums" aria-live="polite">1</output>
+              <button type="button" data-qty="1" class="grid size-12 place-items-center rounded-lg bg-mist text-2xl leading-none transition hover:bg-wash active:scale-95 disabled:cursor-not-allowed disabled:opacity-35" aria-label="Tambah tiket">+</button></div>
+            <p id="maks" class="mono mt-2">Maksimal ${b} tiket per pesanan</p>`}
+            ${p.harga?`<div id="voucher" class="mt-5"></div>`:``}
+            <div class="mb-4 mt-4 border-t border-dashed border-line pt-4"><p id="baris-diskon" class="mb-1 flex justify-between text-[0.95rem] text-success" hidden><span>Diskon voucher</span><span id="diskon"></span></p>
+              <div class="flex items-end justify-between"><span class="mono">Total</span><span class="text-right"><s id="coret" class="mono block" hidden></s><span id="total" class="font-display text-4xl font-medium">${p.harga?e(p.harga):`Gratis`}</span></span></div></div>
+            <button type="submit" class="btn btn-full h-16 text-lg">${p.harga?`Beli tiket`:`Daftar gratis`}</button></form>`:`<p class="mt-4 rounded-xl border border-line bg-mist p-4 font-display font-medium">${p.status===`selesai`?`Acara ini sudah selesai.`:g<=0?`Tiket habis.`:`Penjualan ditutup.`}</p>`}
+        </div></div></aside></div>`;let x=s(`#beli`);if(x){let t=b,r=1,i=crypto.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2),a=null,c=()=>{let n=p.harga*r,i=a?a.diskon:0;s(`#total`).textContent=n?e(n-i):`Gratis`,s(`#baris-diskon`).hidden=!i,s(`#diskon`).textContent=`− `+e(i),s(`#coret`).hidden=!i,s(`#coret`).textContent=e(n),y||(s(`#qty`).textContent=String(r),s(`[data-qty="-1"]`).disabled=r<=1,s(`[data-qty="1"]`).disabled=r>=t,s(`#maks`).textContent=r>=t?`Batas maksimal ${t} tiket per pesanan tercapai`:`Maksimal ${t} tiket per pesanan`)};x.addEventListener(`click`,e=>{let n=e.target.closest(`[data-qty]`);n&&(r=Math.min(t,Math.max(1,r+Number(n.dataset.qty))),a?.gambar(),c())}),p.harga&&(a=d(s(`#voucher`),`tiket`,()=>p.harga*r,()=>c())),c(),x.addEventListener(`submit`,async e=>{if(e.preventDefault(),!await n()){location.href=`/masuk/?next=`+encodeURIComponent(location.pathname+location.search);return}let t=x.querySelector(`button[type=submit]`);t.disabled=!0;try{let{pesanan:e}=await o(`/api/pesan`,{method:`POST`,body:{tipe:`tiket`,eventId:p.id,qty:r,voucher:a?.kode||void 0,kunci:i}});location.href=e.status===`lunas`?`/pesanan/`:`/bayar/?kode=`+e.kode}catch(e){u(e.message),t.disabled=!1}})}}catch(e){s(`#konten`).innerHTML=`<div class="kartu mx-auto max-w-lg p-10 text-center"><h1 class="text-3xl font-normal">Acara tidak ditemukan</h1><p class="mt-3">${r(e.message)}</p><a href="/acara/" class="btn mt-6">Lihat semua acara</a></div>`}

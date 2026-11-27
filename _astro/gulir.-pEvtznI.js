@@ -1,0 +1,1 @@
+var e=0,t=[],n=0;addEventListener(`scroll`,()=>{e=performance.now(),clearTimeout(n),n=window.setTimeout(()=>t.splice(0).forEach(e=>e()),160)},{passive:!0});var r=()=>performance.now()-e<160,i=e=>{t.includes(e)||t.push(e)};export{i as n,r as t};

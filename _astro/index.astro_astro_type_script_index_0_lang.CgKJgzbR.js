@@ -1,0 +1,30 @@
+import{A as e,D as t,S as n,T as r,f as i,s as a,t as o,x as s}from"./lib.3bVwhDsY.js";import{a as c,c as l,d as u,f as d,n as f}from"./admin.DXbc8lwX.js";import{n as p,r as m,t as h}from"./proyek.pSzM2dgS.js";await e();var g=[],_=[],v=``,y=`jalan`,b=(await a(`/api/admin/petugas`)).petugas,x=e=>_.find(t=>t.id===e)?.nama||e,S=[[`jalan`,`Berjalan`,e=>e.tahap!==`selesai`],[`tagih`,`Belum lunas`,e=>e.pelunasan!==`lunas`],[`selesai`,`Selesai`,e=>e.tahap===`selesai`],[`semua`,`Semua`,()=>!0]];async function C(){({proyek:g,tahap:_}=await a(`/api/admin/jasa`)),T()}function w(e){let t=_.findIndex(t=>t.id===e.tahap),n=_[t+1];return`<div class="grid gap-8 border-t border-line bg-white p-5 sm:p-7 lg:grid-cols-5">
+      <div class="lg:col-span-2"><h3 class="mb-5 font-semibold">Tahapan</h3>${m(e,_)}</div>
+      <div class="space-y-7 lg:col-span-3">
+        <form data-tahap="${i(e.kode)}" class="rounded-2xl bg-mist p-5">
+          <label class="label" for="psn-${i(e.kode)}">Pesan untuk klien <span class="font-normal text-mute">(tampil di halaman Jasa EO saya)</span></label>
+          <textarea id="psn-${i(e.kode)}" name="pesan" class="input" maxlength="500" placeholder="Contoh: Survei venue Sabtu 10.00, mohon siapkan denah lokasi.">${i(e.pesanAdmin||``)}</textarea>
+          <div class="mt-4">${d(b,e.petugas.map(e=>e.id))}</div>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            ${n?`<button class="btn" name="tahap" value="${n.id}" ${n.id===`selesai`&&!e.bisaSelesai?`disabled title="Pelunasan belum lunas"`:``}>Majukan ke: ${i(n.nama)} →</button>`:``}
+            <button class="btn btn-outline" name="tahap" value="">Simpan pesan & petugas</button>
+            <select name="ubah" class="input h-11 w-auto py-0 text-sm" aria-label="Atur tahapan langsung"><option value="">Atur tahapan…</option>${_.map(t=>`<option value="${t.id}" ${t.id===e.tahap?`disabled`:``}>${i(t.nama)}</option>`).join(``)}</select></div>
+          ${n?.id===`selesai`&&!e.bisaSelesai?`<p class="mono mt-2">Tandai selesai setelah klien melunasi 70%.</p>`:``}</form>
+        <div><h3 class="mb-4 font-semibold">Pembayaran</h3>${p(e)}${e.kodeLunas?`<p class="mono mt-2">Pesanan pelunasan ${i(e.kodeLunas)}</p>`:``}</div>
+        <div><h3 class="mb-4 font-semibold">Formulir klien</h3>${h(e)}</div></div></div>`}function T(){let e=S.find(e=>e[0]===y)[2],t=g.filter(e),a=g.filter(e=>e.tahap!==`selesai`),d=g.filter(e=>e.pelunasan!==`lunas`).reduce((e,t)=>e+t.sisa,0),p=a.filter(e=>e.info.tanggalAcara-Date.now()<12096e5&&e.info.tanggalAcara>=Date.now()-864e5).length;o(`#isi-admin`).innerHTML=`${l(`Klien jasa EO`,``,`Klien yang sudah membayar DP. Baca formulirnya, majukan tahapan, dan pantau pelunasan 70%.`)}
+      <div class="mb-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+        ${u(`Proyek berjalan`,String(a.length),`biru`,`jasa`,`dari `+g.length+` klien`)}
+        ${u(`Acara ≤ 14 hari`,String(p),`kuning`,`kalender`,`perlu disiapkan`)}
+        ${u(`Belum dilunasi`,n(d),`abu`,`dompet`,g.filter(e=>e.pelunasan!==`lunas`).length+` klien`)}
+        ${u(`Selesai`,String(g.length-a.length),`hijau`,`centang`,`acara terlaksana`)}</div>
+      <div id="saring" class="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Saring proyek">${S.map(([e,t,n])=>`<button type="button" class="tab" data-saring="${e}" aria-pressed="${e===y}">${t}<span class="jml">${g.filter(n).length}</span></button>`).join(``)}</div>
+      <div class="space-y-3">${t.map(e=>`<article class="kartu overflow-hidden">
+        <button type="button" class="flex w-full flex-wrap items-center gap-x-6 gap-y-3 p-5 text-left transition hover:bg-mist/60 sm:px-7" data-buka="${i(e.kode)}" aria-expanded="${v===e.kode}">
+          <span class="flex min-w-0 flex-[1_1_16rem] items-center gap-3">${f(e.klienNama||`?`)}<span class="min-w-0"><b class="block truncate font-semibold">${i(e.klienNama)}</b><span class="block truncate text-sm text-mute">${i(e.klienEmail)}</span></span></span>
+          <span class="w-40 shrink-0"><span class="block text-sm text-mute">${i(e.paket)}</span><b class="font-semibold">${i(s(e.info.jenisAcara)||`Acara`)}</b></span>
+          <span class="w-44 shrink-0"><span class="mb-1 block text-sm text-mute">Petugas</span>${c(b,e.petugas.map(e=>e.id))}</span>
+          <span class="w-36 shrink-0"><span class="block text-sm text-mute">Tanggal acara</span><b class="font-semibold">${r(e.info.tanggalAcara,{day:`numeric`,month:`short`,year:`numeric`})}</b></span>
+          <span class="flex shrink-0 flex-wrap gap-2"><span class="chip ${e.tahap===`selesai`?`chip-lunas`:`chip-menunggu`}">${i(x(e.tahap))}</span>
+            <span class="chip ${e.pelunasan===`lunas`?`chip-lunas`:``}">${e.pelunasan===`lunas`?`Lunas penuh`:`Sisa `+n(e.sisa)}</span></span>
+          <span class="ml-auto text-mute transition ${v===e.kode?`rotate-180`:``}" aria-hidden="true">▾</span></button>
+        ${v===e.kode?w(e):``}</article>`).join(``)||`<p class="kartu p-10 text-center text-mute">Tidak ada proyek di sini.</p>`}</div>`}document.addEventListener(`click`,e=>{let t=e.target.closest(`[data-saring]`);if(t){y=t.dataset.saring,T();return}let n=e.target.closest(`[data-buka]`);n&&(v=v===n.dataset.buka?``:n.dataset.buka,T())}),document.addEventListener(`change`,e=>{let t=e.target;t.name===`ubah`&&t.value&&E(t.closest(`[data-tahap]`),t.value)}),document.addEventListener(`submit`,e=>{let t=e.target.closest(`[data-tahap]`);t&&(e.preventDefault(),E(t,e.submitter?.value||``))});async function E(e,n){let r=[...e.querySelectorAll(`button`)];r.forEach(e=>e.disabled=!0);try{await a(`/api/admin/jasa/`+encodeURIComponent(e.dataset.tahap),{method:`PUT`,body:{tahap:n,pesan:e.elements.namedItem(`pesan`).value,petugas:new FormData(e).getAll(`petugas`).map(Number)}}),t(n?`Tahapan diperbarui: `+x(n):`Pesan & petugas disimpan`),await C()}catch(e){t(e.message,!0),r.forEach(e=>e.disabled=!1)}}C();
