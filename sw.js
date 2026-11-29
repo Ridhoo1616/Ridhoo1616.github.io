@@ -3,7 +3,7 @@
 // dan foto tiap pengunjung tersimpan di browsernya sendiri.
 importScripts('/wasm_exec.js');
 
-const VERSI = '4ba2056d28';
+const VERSI = '2c2f70a950';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
