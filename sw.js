@@ -3,7 +3,7 @@
 // dan foto tiap pengunjung tersimpan di browsernya sendiri.
 importScripts('/wasm_exec.js');
 
-const VERSI = '2c2f70a950';
+const VERSI = '8691ce442c';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -44,6 +44,7 @@ const hapus = (store, k) => idb(store, 'readwrite', (s) => s.delete(k));
 let antre = Promise.resolve();
 self.__kumpulSimpan = (json) => { antre = antre.then(() => taruh('kv', 'data', json)).catch(console.error); };
 self.__kumpulFotoTulis = (nama, u8) => { antre = antre.then(() => taruh('foto', nama, u8)).catch(console.error); };
+self.__kumpulKunciSimpan = (k) => { antre = antre.then(() => (k ? taruh('kv', 'gemini', k) : hapus('kv', 'gemini'))).catch(console.error); };
 self.__kumpulFotoHapus = (nama) => { antre = antre.then(() => hapus('foto', nama)).catch(console.error); };
 
 // ---------- backend ----------
@@ -51,6 +52,7 @@ let siap;
 function mulai() {
   if (!siap) siap = (async () => {
     self.__kumpulData = (await ambil('kv', 'data')) || '';
+    self.__kumpulKunciAI = (await ambil('kv', 'gemini')) || '';
     const go = new Go();
     const c = await caches.open('kumpul-' + VERSI);
     let res = await c.match('/kumpul.wasm');
