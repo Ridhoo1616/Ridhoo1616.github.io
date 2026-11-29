@@ -1,0 +1,6 @@
+Foto contoh tim (bisa diganti foto tim asli), dari Unsplash (lisensi Unsplash, gratis dipakai):
+dina.jpg   https://unsplash.com/photos/photo-1649399046939-7b8112221151
+maya.jpg   https://unsplash.com/photos/photo-1649258539566-c061ee4cf45a
+bagas.jpg  https://unsplash.com/photos/photo-1648577735298-385ccb9755c0
+rangga.jpg https://unsplash.com/photos/photo-1507591064344-4c6ce005b128
+Dipotong 3:4 terpusat ke wajah lewat parameter imgix Unsplash (crop=faces).

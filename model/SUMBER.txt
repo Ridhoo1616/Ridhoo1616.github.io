@@ -1,8 +1,0 @@
-Avatar & animasi: Microsoft Rocketbox Avatar Library (github.com/microsoft/Microsoft-Rocketbox), lisensi MIT.
-Dikonversi FBX -> glTF (FBXLoader + GLTFExporter three.js), lalu dioptimasi glTF-Transform (meshopt, tekstur WebP 768 px).
-- dina.glb   = gabungan: badan Female_Adult_14 (kardigan krem, kaus dalam & sepatu putih, jeans denim muda) + kepala berhijab Female_Adult_06 (hijab beige, dipangkas gaya pashmina) dengan tekstur wajah Female_Adult_11; diam f_gestic_listen_relaxed_01, gaya f_wave_01
-- maya.glb   = Female_Adult_12, diam f_sit_chair_idle_waiting_01 (duduk)
-- bagas.glb  = Male_Adult_04, diam m_gestic_listen_relaxed_01 (gaya m_claphands_01 tidak dipakai; Bagas memegang kamera kamera.glb)
-- rangga.glb = Male_Adult_08, diam m_sit_chair_idle_waiting_01 (duduk tegak, tangan di lutut)
-Semua avatar memakai versi _facial (blendshape senyum, pipi, kedip, alis disimpan). Pose lengan Maya (genggam tangan) dan Bagas (pegang & angkat kamera) diatur kode di scripts/panggung3d.ts.
-kamera.glb = Camera_01 dari Poly Haven (polyhaven.com, CC0), tali bawaan dibuang, tekstur WebP 512 px.
